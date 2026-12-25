@@ -1,6 +1,10 @@
-TARGET := iphone:clang:latest:7.0
+TARGET := iphone:clang:16.5:7.0
+ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
+ARCHS = arm64
+else
 ARCHS ?= armv7 arm64
-PACKAGE_VERSION = 1.0.1
+endif
+PACKAGE_VERSION = 1.0.2
 
 include $(THEOS)/makefiles/common.mk
 

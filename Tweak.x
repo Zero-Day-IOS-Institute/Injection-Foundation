@@ -1,22 +1,22 @@
 #import <Foundation/Foundation.h>
 #import <HBLog.h>
 #import <dlfcn.h>
+#import <rootless.h>
 
 extern char ***_NSGetArgv();
 
 NSString *dir = @"/Library/MobileSubstrate/DynamicLibraries";
-NSString *rootlessDir = @"/var/jb/Library/MobileSubstrate/DynamicLibraries";
 
 // Credits to simject (my contributions) and Choicy
 %ctor {
     char *arg0 = **_NSGetArgv();
     if (strstr(arg0, "/Application") && NSBundle.mainBundle.bundleIdentifier) {
         NSError *e = nil;
-        NSString *dylibDir = dir;
+        NSString *dylibDir = ROOT_PATH_NS(dir);
         NSArray *dylibDirContents = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:dylibDir error:&e];
         if (e) {
             e = nil;
-            dylibDir = rootlessDir;
+            dylibDir = dir;
             dylibDirContents = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:dylibDir error:&e];
             if (e) {
                 HBLogError(@"InjectionFoundation: Could not read dynamic libraries directory");
